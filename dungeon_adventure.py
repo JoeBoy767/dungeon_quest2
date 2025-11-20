@@ -18,6 +18,13 @@ def main():
         # TODO: Ask the user for their name using input()
         # TODO: Initialize a dictionary with keys: "name", "health", and "inventory"
         # TODO: Return the dictionary
+    name = input("Enter your name: ")
+    player = {  
+            "name": name,
+            "health": 10,
+            "inventory": []
+        }
+    return player
 
 
     def create_treasures():
@@ -38,6 +45,20 @@ def main():
         """
         # TODO: Create a dictionary of treasure names and integer values
         # TODO: Return the dictionary
+
+    treasures = {
+            "silver coin": 5,
+            "diamond": 10,
+            "ancient scroll": 7,
+            "ruby": 9,
+            "gold ring": 4
+        }
+    return treasures
+
+
+
+
+
 
 
     def display_options(room_number):
