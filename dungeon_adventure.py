@@ -26,7 +26,6 @@ def main():
         }
     return player
 
-
     def create_treasures():
         """
         Creates a dictionary of treasures, where each treasure has a value.
@@ -54,12 +53,6 @@ def main():
             "gold ring": 4
         }
     return treasures
-
-
-
-
-
-
 
     def display_options(room_number):
         """
