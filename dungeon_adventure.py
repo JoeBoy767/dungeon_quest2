@@ -16,15 +16,15 @@ def main():
             {'name': 'Ailene', 'health': 10, 'inventory': []}
         """
         # TODO: Ask the user for their name using input()
+        name = input("Enter your name: ")
         # TODO: Initialize a dictionary with keys: "name", "health", and "inventory"
-        # TODO: Return the dictionary
-    name = input("Enter your name: ")
-    player = {  
+        player = {  
             "name": name,
             "health": 10,
             "inventory": []
         }
-    return player
+        # TODO: Return the dictionary
+        return player
 
     def create_treasures():
         """
@@ -43,16 +43,15 @@ def main():
             You can customize treasures or randomize the values using random.randint(3, 12).
         """
         # TODO: Create a dictionary of treasure names and integer values
-        # TODO: Return the dictionary
-
-    treasures = {
+        treasures = {
             "silver coin": 5,
             "diamond": 10,
             "ancient scroll": 7,
             "ruby": 9,
             "gold ring": 4
         }
-    return treasures
+        # TODO: Return the dictionary
+        return treasures
 
     def display_options(room_number):
         """
@@ -70,7 +69,14 @@ def main():
             4. Quit the game
         """
         # TODO: Print the room number and the 4 menu options listed above
-
+        print(f"""
+            You are in room {room_number}.
+            What would you like to do?
+            1. Search for treasure
+            2. Move to next room
+            3. Check health and inventory
+            4. Quit the game      
+            """)
 
     def search_room(player, treasures):
         """
@@ -90,14 +96,21 @@ def main():
             - If trap: subtract 2 from player's health and print a warning.
         """
         # TODO: Randomly assign outcome = random.choice(["treasure", "trap"])
+        outcome = random.choice(["treasure", "trap"])
         # TODO: Write an if/else to handle treasure vs trap outcomes
+        if outcome == "treasure":
+            found_treasure = random.choice(list(treasures.keys()))
         # TODO: Update player dictionary accordingly
+            player["inventory"].append(found_treasure)
+            print(f"You found a {found_treasure} worth {treasures[found_treasure]} gold!")
+        else:
+            player["health"] -= 2
         # TODO: Print messages describing what happened
-
+            print("You triggered a trap! You lost 2 health points. Your current health is:", player["health"])
 
     def check_status(player):
         """
-        Displays the player’s current health and inventory.
+        Displays the player's current health and inventory.
 
         Args:
             player (dict): Player stats including health and inventory.
@@ -110,9 +123,13 @@ def main():
             Inventory: You have no items yet.
         """
         # TODO: Print player health
+        print(f"Health: {player['health']}")
         # TODO: If the inventory list is not empty, print items joined by commas
+        if player["inventory"]:
+            print("Inventory:", ", ".join(player["inventory"]))
         # TODO: Otherwise print “You have no items yet.”
-
+        else:
+            print("Inventory: You have no items yet.")
 
     def end_game(player, treasures):
         """
@@ -123,11 +140,19 @@ def main():
             treasures (dict): Treasure dictionary for item value lookup.
 
         Output:
-            Prints player’s final health, inventory contents, and total score value.
+            Prints player's final health, inventory contents, and total score value.
         """
         # TODO: Calculate total score by summing the value of collected treasures
+        total_score = sum(treasures[item] for item in player["inventory"])
         # TODO: Print final health, items, and total value
+        print(f"Final Health: {player['health']}")
+        if player["inventory"]:
+            print("Final Inventory:", ", ".join(player["inventory"]))
+        else:
+            print("Final Inventory: You have no items.")
+        print(f"Total Score Value: {total_score} gold")
         # TODO: End with a message like "Game Over! Thanks for playing."
+        print("Game Over!")
 
 
     def run_game_loop(player, treasures):
@@ -148,10 +173,32 @@ def main():
             - Health below 1 ends the game early.
         """
         # TODO: Loop through 5 rooms (1–5)
+        for room_number in range(1, 6):
+            while True:
         # TODO: Inside each room, prompt player choice using input()
-        # TODO: Use if/elif to handle each choice (1–4)
-        # TODO: Break or return appropriately when player quits or dies
-        # TODO: Call end_game() after all rooms are explored
+                display_options(room_number)
+                choice = input("Enter your choice (1-4): ")
+                # TODO: Use if/elif to handle each choice (1–4)
+                if choice == "1":
+                    search_room(player, treasures)
+                    if player["health"] < 1:
+                        print("You have died!")
+                        end_game(player, treasures)
+                        return
+                elif choice == "2":
+                    print("Moving to the next room...")
+                    break
+                elif choice == "3":
+                    check_status(player)
+                elif choice == "4":
+                    print("Quitting the game...")
+                    end_game(player, treasures)
+                    return
+                else:
+                    print("Invalid choice. Please select a valid option.")
+                # TODO: Break or return appropriately when player quits or dies
+                # TODO: Call end_game() after all rooms are explored
+        end_game(player, treasures)
 
 
     # -----------------------------------------------------
